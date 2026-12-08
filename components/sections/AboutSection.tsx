@@ -1,0 +1,27 @@
+export default function AboutSection() {
+  return (
+    <section
+      id="about"
+      className="w-full relative px-6 md:px-20 py-16 md:py-32 flex flex-col md:flex-row gap-12 md:gap-20"
+    >
+      <div className="md:w-1/2 pin-left">
+        <h2 className="font-syne text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase mb-8">
+          The
+          <br />
+          Mindset
+        </h2>
+      </div>
+      <div className="md:w-1/2 flex flex-col gap-12 md:gap-20 lg:gap-32 pt-4 md:pt-10">
+        <p className="text-lg md:text-3xl lg:text-4xl leading-tight font-light">
+          We build the <span className="font-syne font-bold">engine</span> behind your{' '}
+          <span className="font-syne font-bold text-outline">growth</span>. Our goal isn&apos;t
+          just to bring people in, but to make every single one feel welcome.
+        </p>
+        <p className="text-lg md:text-3xl lg:text-4xl leading-tight font-light">
+          Every inquiry answered, every follow-up handled, every appointment booked, so your team
+          can finally breathe.
+        </p>
+      </div>
+    </section>
+  );
+}

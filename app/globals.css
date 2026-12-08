@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base & Resets */
+body {
+  margin: 0;
+}
+
+/* Loader Styles */
+#loader-name {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Custom Cursor - Desktop Only */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  .cursor-dot,
+  .cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 10000;
+    pointer-events: none;
+  }
+  .cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: white;
+  }
+  .cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+  }
+  .cursor-outline.hover-active {
+    width: 80px;
+    height: 80px;
+    background-color: white;
+    mix-blend-mode: difference;
+    border: none;
+  }
+}
+
+@media (hover: none) {
+  .cursor-dot,
+  .cursor-outline {
+    display: none;
+  }
+}
+
+/* Outline Text Utility */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 244, 245, 0.3);
+}
+
+.text-outline:hover {
+  color: #f4f4f5;
+  -webkit-text-stroke: 0px;
+  transition: all 0.3s ease;
+}
+
+/* Tablet: Adjust sizes */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Skills start collapsed on tablet, tap to expand */
+  .skill-item > div:last-child {
+    max-height: 0 !important;
+    cursor: pointer;
+  }
+  .skill-item {
+    cursor: pointer;
+  }
+}
+
+/* Hide Scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chat FAB mobile size */
+@media (max-width: 768px) {
+  .chat-fab {
+    padding: 0.625rem !important;
+  }
+  .chat-fab-icon {
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s infinite;
+}
+
