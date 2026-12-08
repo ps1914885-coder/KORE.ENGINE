@@ -70,14 +70,14 @@ export default function SkillsSection() {
   }, []);
 
   return (
-    <section id="skills" className="w-full px-6 md:px-20 py-16 md:py-32 bg-void">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-20">
-        <h2 className="font-syne text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase leading-none break-words">
+    <section id="skills" className="w-full overflow-x-hidden px-6 md:px-20 py-16 md:py-32 bg-void">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-14 md:mb-20">
+        <h2 className="font-syne text-[5.2vw] sm:text-[5.2vw] md:text-[4.8vw] lg:text-[3.3vw] xl:text-[3.7vw] 2xl:text-6xl font-bold uppercase leading-none">
           GROWTH
           <br />
           <span className="text-outline">INFRASTRUCTURE</span>
         </h2>
-        <p className="max-w-xs text-sm opacity-50 uppercase tracking-widest mt-6 md:mt-0">
+        <p className="max-w-xs lg:max-w-[280px] xl:max-w-xs text-xs sm:text-sm opacity-50 uppercase tracking-widest mt-2 lg:mt-0 shrink-0">
           ENGINEERED PATIENT ACQUISITION FOR MODERN DENTAL PRACTICES.
         </p>
       </div>
@@ -90,13 +90,13 @@ export default function SkillsSection() {
               index % 2 === 1 ? 'md:pl-10' : ''
             }`}
           >
-            <div className="flex justify-between items-center gap-6">
+            <div className="flex justify-between items-center gap-4 md:gap-6">
               <span className="text-xs opacity-40 font-mono shrink-0">{skill.id}</span>
-              <h3 className="font-syne text-2xl md:text-3xl lg:text-4xl uppercase text-right group-hover:italic transition-all duration-300">
+              <h3 className="font-syne text-xl sm:text-2xl md:text-3xl lg:text-4xl uppercase text-right group-hover:italic transition-all duration-300">
                 {skill.title}
               </h3>
             </div>
-            <div className="mt-6 max-h-40 md:max-h-0 opacity-100 md:opacity-0 overflow-hidden md:group-hover:max-h-40 md:group-hover:opacity-100 lg:group-hover:max-h-40 lg:group-hover:opacity-100 transition-all duration-500">
+            <div className="mt-4 md:mt-6 max-h-40 md:max-h-0 opacity-100 md:opacity-0 overflow-hidden md:group-hover:max-h-40 md:group-hover:opacity-100 lg:group-hover:max-h-40 lg:group-hover:opacity-100 transition-all duration-500">
               <p className="text-sm md:text-xs lg:text-[13px] opacity-60">{skill.description}</p>
             </div>
           </div>

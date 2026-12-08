@@ -4,6 +4,17 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "KORE ENGINE",
   description: "Engineered patient acquisition and growth infrastructure for modern dental practices.",
+  openGraph: {
+    title: "KORE ENGINE",
+    description: "Engineered patient acquisition and growth infrastructure for modern dental practices.",
+    siteName: "KORE ENGINE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "KORE ENGINE",
+    description: "Engineered patient acquisition and growth infrastructure for modern dental practices.",
+  },
 };
 
 export default function RootLayout({

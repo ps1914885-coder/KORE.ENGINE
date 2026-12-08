@@ -49,9 +49,9 @@ export default function CustomCursor() {
   }, []);
 
   return (
-    <>
+    <div className="hidden lg:block pointer-events-none">
       <div className="cursor-dot"></div>
       <div className="cursor-outline"></div>
-    </>
+    </div>
   );
 }

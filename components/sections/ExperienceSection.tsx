@@ -52,7 +52,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="w-full px-6 md:px-20 py-32 bg-void border-t border-white/5"
+      className="w-full px-6 md:px-20 py-20 md:py-32 bg-void border-t border-white/5"
     >
       <div className="flex flex-col md:flex-row gap-10 md:gap-20">
         <div className="md:w-1/3">

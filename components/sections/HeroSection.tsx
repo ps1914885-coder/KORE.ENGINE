@@ -53,7 +53,7 @@ export default function HeroSection() {
   return (
     <header
       id="home"
-      className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden bg-black"
+      className="relative w-full h-[100svh] min-h-[100svh] flex flex-col items-center justify-center overflow-hidden bg-black"
     >
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         <Image
@@ -67,8 +67,8 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black"></div>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-32 md:h-48 bg-gradient-to-b from-transparent to-black pointer-events-none z-20"></div>
-      <div className="text-center z-10 hero-text-wrapper">
-        <h1 className="font-syne text-[9vw] md:text-[8vw] leading-none font-extrabold uppercase tracking-tighter whitespace-nowrap">
+      <div className="text-center z-10 hero-text-wrapper px-4 w-full">
+        <h1 className="font-syne text-[7.8vw] sm:text-[8.5vw] md:text-[8vw] leading-none font-extrabold uppercase tracking-tighter whitespace-nowrap">
           KORE <span className="text-outline">ENGINE</span>
         </h1>
       </div>
