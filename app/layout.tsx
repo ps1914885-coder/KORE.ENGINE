@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rolando Remolacio",
-  description: "Full Stack Developer specializing in .NET, React, and building robust, scalable applications.",
+  title: "KORE ENGINE",
+  description: "Engineered patient acquisition and growth infrastructure for modern dental practices.",
 };
 
 export default function RootLayout({
