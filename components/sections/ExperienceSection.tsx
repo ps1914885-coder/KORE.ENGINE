@@ -32,19 +32,21 @@ const experiences = [
 
 export default function ExperienceSection() {
   useEffect(() => {
+    const isMobile = window.innerWidth <= 768;
     // Set initial state
-    gsap.set('.exp-item', { x: -50, opacity: 0 });
+    gsap.set('.exp-item', isMobile ? { y: 24, opacity: 0 } : { x: -50, opacity: 0 });
     
     // Animate to visible
     gsap.to('.exp-item', {
       scrollTrigger: {
         trigger: '#experience',
-        start: 'top 70%',
+        start: isMobile ? 'top 90%' : 'top 70%',
       },
       x: 0,
+      y: 0,
       opacity: 1,
-      duration: 1.2,
-      stagger: 0.3,
+      duration: isMobile ? 0.8 : 1.2,
+      stagger: isMobile ? 0.15 : 0.3,
       ease: 'power4.out',
     });
   }, []);
@@ -67,7 +69,7 @@ export default function ExperienceSection() {
           {experiences.map((exp, index) => (
             <div
               key={index}
-              className="exp-item group border-b border-white/10 py-12 flex flex-col md:flex-row md:items-center justify-between hover-target"
+              className="exp-item group border-b border-white/10 py-8 md:py-12 flex flex-col md:flex-row md:items-center justify-between hover-target"
             >
               <div className="flex flex-col">
                 <span className="font-mono text-xs text-white/40 mb-2 uppercase tracking-widest">
@@ -76,10 +78,10 @@ export default function ExperienceSection() {
                 <h3 className="font-syne text-2xl sm:text-3xl md:text-5xl font-bold uppercase group-hover:text-outline transition-all duration-300 break-words">
                   {exp.title}
                 </h3>
-                <p className="text-lg opacity-60 mt-4 max-w-lg">{exp.description}</p>
+                <p className="text-base md:text-lg opacity-60 mt-3 md:mt-4 max-w-lg">{exp.description}</p>
               </div>
-              <div className="mt-6 md:mt-0 text-left md:text-right">
-                <span className="font-syne text-xl font-semibold opacity-40 uppercase">
+              <div className="mt-4 md:mt-0 text-left md:text-right">
+                <span className="font-syne text-base md:text-xl font-semibold opacity-40 uppercase">
                   {exp.company}
                 </span>
               </div>

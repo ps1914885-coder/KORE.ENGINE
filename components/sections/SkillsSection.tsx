@@ -35,16 +35,17 @@ const skills = [
 
 export default function SkillsSection() {
   useEffect(() => {
+    const isMobile = window.innerWidth <= 768;
     // Set initial state
-    gsap.set('.skill-item', { y: 50, opacity: 0 });
+    gsap.set('.skill-item', { y: isMobile ? 24 : 50, opacity: 0 });
     
     // Animate to visible
     gsap.to('.skill-item', {
-      scrollTrigger: { trigger: '#skills', start: 'top 80%' },
+      scrollTrigger: { trigger: '#skills', start: isMobile ? 'top 90%' : 'top 80%' },
       y: 0,
       opacity: 1,
-      duration: 1,
-      stagger: 0.2,
+      duration: isMobile ? 0.7 : 1,
+      stagger: isMobile ? 0.12 : 0.2,
       ease: 'power4.out',
     });
 
@@ -86,7 +87,7 @@ export default function SkillsSection() {
         {skills.map((skill, index) => (
           <div
             key={skill.id}
-            className={`skill-item group border-b border-white/10 py-10 flex flex-col hover-target ${
+            className={`skill-item group border-b border-white/10 py-8 md:py-10 flex flex-col hover-target ${
               index % 2 === 1 ? 'md:pl-10' : ''
             }`}
           >

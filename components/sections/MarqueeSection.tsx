@@ -14,12 +14,12 @@ export default function MarqueeSection() {
   }, []);
 
   return (
-    <section className="py-16 md:py-32 overflow-hidden border-y border-white/10">
+    <section className="py-12 md:py-32 overflow-hidden border-y border-white/10">
       <div className="marquee-wrapper flex whitespace-nowrap opacity-80">
-        <h1 className="font-syne text-[10vw] font-bold uppercase text-outline pr-10">
+        <h1 className="font-syne text-[12vw] md:text-[10vw] font-bold uppercase text-outline pr-10">
           Meta Advertising • GoHighLevel • Appointwise • AI-Powered Workflows • Lead Conversion • CRM Automation • Patient Acquisition •
         </h1>
-        <h1 className="font-syne text-[10vw] font-bold uppercase text-outline pr-10">
+        <h1 className="font-syne text-[12vw] md:text-[10vw] font-bold uppercase text-outline pr-10">
           Meta Advertising • GoHighLevel • Appointwise • AI-Powered Workflows • Lead Conversion • CRM Automation • Patient Acquisition •
         </h1>
       </div>

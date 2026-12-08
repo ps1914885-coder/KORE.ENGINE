@@ -109,17 +109,22 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
 
   return (
     <div
-      className={`fixed inset-0 md:inset-auto md:bottom-24 md:right-8 w-full md:w-[400px] h-[100dvh] md:h-[500px] bg-[#0a0a0a]/90 backdrop-blur-xl border border-white/20 z-[60] rounded-none md:rounded-2xl flex flex-col overflow-hidden shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        isOpen ? 'translate-y-0' : 'translate-y-[120%]'
+      aria-hidden={!isOpen}
+      className={`fixed inset-0 md:inset-auto md:bottom-24 md:right-8 w-full md:w-[400px] h-[100dvh] md:h-[500px] bg-[#0a0a0a]/95 md:bg-[#0a0a0a]/90 backdrop-blur-xl border border-white/20 z-[60] rounded-none md:rounded-2xl flex flex-col overflow-hidden shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isOpen
+          ? 'translate-y-0 opacity-100 pointer-events-auto visible'
+          : 'translate-y-full opacity-0 pointer-events-none invisible'
       }`}
     >
-      <div className="p-4 border-b border-white/10 flex justify-between items-center bg-white/5">
+      <div className="pt-[max(1rem,env(safe-area-inset-top))] pb-3 px-4 md:p-4 border-b border-white/10 flex justify-between items-center bg-white/5">
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-50">
           K.ENGINE Console v1.0
         </span>
         <button
+          type="button"
           onClick={onClose}
-          className="hover-target text-2xl opacity-50 hover:opacity-100 transition-opacity"
+          aria-label="Close chat"
+          className="hover-target w-11 h-11 -mr-2 flex items-center justify-center rounded-full text-2xl leading-none opacity-70 hover:opacity-100 active:scale-95 transition-all touch-manipulation"
         >
           ×
         </button>
@@ -127,7 +132,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
 
       <div
         ref={chatContentRef}
-        className="flex-1 overflow-y-auto p-6 font-mono text-sm space-y-4 scroll-smooth"
+        className="flex-1 overflow-y-auto p-5 md:p-6 font-mono text-sm space-y-4 scroll-smooth"
       >
         {messages.map((msg, index) => (
           <div
@@ -142,7 +147,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
         ))}
       </div>
 
-      <div className="p-4 border-t border-white/10 bg-white/5 flex gap-3">
+      <div className="px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-4 border-t border-white/10 bg-white/5 flex gap-3">
         <span className="font-mono text-white/40 self-center tracking-tighter">CMD_&gt;</span>
         <input
           type="text"
@@ -150,7 +155,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
           onChange={(e) => setInputValue(e.target.value)}
           onKeyPress={handleKeyPress}
           placeholder="Type a message..."
-          className="bg-transparent border-none outline-none flex-1 font-mono text-xs uppercase tracking-widest text-white placeholder:opacity-20"
+          className="bg-transparent border-none outline-none flex-1 font-mono text-base md:text-xs uppercase tracking-widest text-white placeholder:opacity-20"
         />
       </div>
     </div>
